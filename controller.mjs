@@ -6,9 +6,8 @@ const index = () => {
     const outputDiv = document.getElementById('user-output');
     outputDiv.innerHTML = '<h2>Daftar Pengguna Aktif:</h2>';
     
-    // Template tampilan yang sangat ringkas
     users.map((user, index) => {
-        const userId = user.id || index + 100; // ID dibutuhkan untuk hapus spesifik
+        const userId = user.id || index + 100;
         
         outputDiv.innerHTML += `
             <div class="user-card-display">
