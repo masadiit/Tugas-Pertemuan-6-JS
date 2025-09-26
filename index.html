@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Manajemen Pengguna Minimalis</title>
+    <style>
+        /* CSS Minimalis dan Elegan */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f8f8f8;
+            color: #333;
+            padding: 40px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border: 1px solid #ddd;
+        }
+        h1 {
+            color: #555;
+            text-align: center;
+            font-weight: 300;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        h2 { color: #555; margin-top: 25px; font-size: 1.2em; border-bottom: 1px solid #f0f0f0; padding-bottom: 5px;}
+
+        /* --- Input dan Tombol --- */
+        #action-buttons button,
+        #manualInputForm button {
+            padding: 8px 15px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            color: #333;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-right: 10px;
+            transition: all 0.2s;
+        }
+        #action-buttons button:hover,
+        #manualInputForm button:hover { background-color: #e9e9e9; border-color: #555; }
+        
+        #manualInputForm { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        #manualInputForm input { padding: 8px; border: 1px solid #ccc; flex-grow: 1; min-width: 120px; font-size: 0.9em; }
+
+        /* --- Tampilan Data --- */
+        .user-card-display {
+            padding: 10px 0;
+            border-bottom: 1px dotted #ccc;
+            line-height: 1.5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .user-card-display:last-child { border-bottom: none; }
+        
+        .user-info { flex-grow: 1; }
+        .user-info strong { color: #000; font-weight: 500; }
+        .user-card-display span { color: #888; font-size: 0.85em; margin-left: 10px; }
+
+        /* Tombol Hapus minimalis */
+        .btn-hapus { 
+            background: #fff; 
+            border: 1px solid #dc3545; 
+            color: #dc3545; 
+            padding: 5px 10px; 
+            font-size: 0.8em;
+        }
+        .btn-hapus:hover { background: #dc3545; color: white; }
+
+        hr { border: 0; border-top: 1px solid #f0f0f0; margin: 30px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Sistem Manajemen Pengguna</h1>
+
+        <div id="action-buttons">
+            <h2>Demo & Aksi Cepat</h2>
+            <button id="btn-add">Tambah Kloning</button>
+            <button id="btn-delete">Hapus Data Terakhir</button>
+            <button id="btn-show">Refresh Daftar</button>
+        </div>
+        
+        <hr>
+
+        <h2>Input Manual</h2>
+        <form id="manualInputForm">
+            <input type="text" id="manualNama" placeholder="Nama" required>
+            <input type="number" id="manualUmur" placeholder="Umur" required>
+            <input type="text" id="manualAlamat" placeholder="Alamat" required>
+            <input type="email" id="manualEmail" placeholder="Email" required>
+            <button type="submit">Rekam Pengguna</button>
+        </form>
+        
+        <hr>
+        
+        <div id="user-output">
+            </div>
+    </div>
+
+    <script type="module">
+        import { index, store, destroyLast, destroyById } from "./controller.mjs";
+
+        // --- Data Kloning untuk Demo Cepat ---
+        const newUser1 = { nama: 'Rudi (Klon)', umur: 23, alamat: 'Jl. Teratai', email: 'rudi@demo.com' };
+        const newUser2 = { nama: 'Citra (Klon)', umur: 21, alamat: 'Jl. Cendana', email: 'citra@demo.com' };
+
+        // --- LOGIKA EVENT DELEGATION (Hapus Item) ---
+        document.getElementById('user-output').addEventListener('click', function(event) {
+            if (event.target.matches('.btn-hapus')) {
+                const userId = event.target.getAttribute('data-id'); 
+                destroyById(parseInt(userId)); 
+            }
+        });
+
+
+        // --- LOGIKA FORM INPUT MANUAL ---
+        document.getElementById('manualInputForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            
+            const nama = document.getElementById('manualNama').value;
+            const umur = parseInt(document.getElementById('manualUmur').value);
+            const alamat = document.getElementById('manualAlamat').value;
+            const email = document.getElementById('manualEmail').value;
+            
+            const manualUser = { nama, umur, alamat, email };
+            store(manualUser);
+            
+            this.reset();
+        });
+
+
+        // --- LOGIKA TOMBOL Cepat ---
+        document.getElementById('btn-add').addEventListener('click', () => {
+            store(newUser1);
+            store(newUser2);
+        });
+
+        document.getElementById('btn-delete').addEventListener('click', () => {
+            destroyLast();
+        });
+
+        document.getElementById('btn-show').addEventListener('click', () => {
+            index();
+        });
+
+        // Panggil index() saat halaman pertama kali dimuat
+        index();
+    </script>
+</body>
+</html>
